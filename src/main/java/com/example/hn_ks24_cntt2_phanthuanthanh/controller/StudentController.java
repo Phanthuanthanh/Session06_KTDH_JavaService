@@ -19,14 +19,12 @@ public class StudentController {
     @Autowired
     private StudentRepository studentRepository;
 
-    // GET ALL - Lấy toàn bộ danh sách sinh viên
     @GetMapping(produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
     public ResponseEntity<List<Student>> getAllStudents() {
         List<Student> students = studentRepository.findAll();
         return new ResponseEntity<>(students, HttpStatus.OK);
     }
 
-    // GET BY ID - Lấy thông tin chi tiết sinh viên theo ID (Trả 404 nếu không thấy)
     @GetMapping(value = "/{id}", produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE })
     public ResponseEntity<Student> getStudentById(@PathVariable Long id) {
         Optional<Student> studentOptional = studentRepository.findById(id);
@@ -37,14 +35,13 @@ public class StudentController {
         }
     }
 
-    // POST - Thêm mới một sinh viên (Id tự tăng từ DB)
     @PostMapping(
             consumes = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE },
             produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE }
     )
     public ResponseEntity<Student> createStudent(@RequestBody Student student) {
         try {
-            student.setId(null); // Đảm bảo ID trống để kích hoạt AUTO_INCREMENT
+            student.setId(null);
             Student newStudent = studentRepository.save(student);
             return new ResponseEntity<>(newStudent, HttpStatus.CREATED); // 201 Created
         } catch (Exception e) {
@@ -52,7 +49,6 @@ public class StudentController {
         }
     }
 
-    // PUT - Cập nhật toàn bộ thông tin bản ghi sinh viên
     @PutMapping(value = "/{id}",
             consumes = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE },
             produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE }
@@ -73,7 +69,6 @@ public class StudentController {
         }
     }
 
-    // PATCH - Chỉ cập nhật những trường được gửi lên trong Request Body
     @PatchMapping(value = "/{id}",
             consumes = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE },
             produces = { MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE }
@@ -106,7 +101,6 @@ public class StudentController {
         }
     }
 
-    // DELETE - Xóa sinh viên khỏi DB theo ID (Không trả về nội dung Body)
     @DeleteMapping("/{id}")
     public ResponseEntity<HttpStatus> deleteStudent(@PathVariable Long id) {
         Optional<Student> studentOptional = studentRepository.findById(id);

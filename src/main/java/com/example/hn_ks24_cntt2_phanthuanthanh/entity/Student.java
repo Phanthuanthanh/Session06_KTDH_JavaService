@@ -16,11 +16,9 @@ public class Student {
     private String email;
     private Double gpa;
 
-    // Constructor không tham số bắt buộc
     public Student() {
     }
 
-    // Constructor đầy đủ các tham số thông tin
     public Student(Long id, String fullName, String email, Double gpa) {
         this.id = id;
         this.fullName = fullName;
@@ -28,7 +26,6 @@ public class Student {
         this.gpa = gpa;
     }
 
-    // Các phương thức Getter và Setter
     public Long getId() {
         return id;
     }
